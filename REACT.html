@@ -1,0 +1,83 @@
+<!-- 
+Part 4: React (Hooks & Concurrent Features)
+7. Your functional component has a subscription to a web socket that should be set up when the component mounts and torn down when it unmounts. Which React Hook pattern is correct for this side effect?
+
+a) useState(() => { /* setup */ })
+b) useEffect(() => { /* setup */; return () => { /* cleanup */ }; }, [])
+c) useMemo(() => { /* setup */ }, [])
+d) useCallback(() => { /* setup */ }, [])
+
+Answer: b) useEffect(() => { /* setup */; return () => { /* cleanup */ }; }, [])
+Explanation: The useEffect hook is designed for side effects. An empty dependency array [] ensures the effect runs only on mount. The return function is the cleanup mechanism, which runs on unmount, making it perfect for subscriptions.
+
+8. In a large React application, a state change in a parent component is causing a slow re-render of a complex child component, even though the child's props haven't changed. What is the most modern and effective React API to prevent this unnecessary re-render?
+
+a) React.PureComponent
+b) shouldComponentUpdate
+c) React.memo()
+d) useCallback()
+
+Answer: c) React.memo()
+Explanation: React.memo is a Higher Order Component for functional components. It memoizes the component, meaning it will only re-render if its props have changed. This is the standard solution for optimizing functional components in modern React.
+
+9. (Advanced - 2025 Context) The React team has been promoting Concurrent Features. Which hook is used to defer updating a non-urgent part of the UI to avoid blocking more critical updates, thus improving perceived performance?
+
+a) useDeferredValue
+b) useTransition
+c) useId
+d) useSyncExternalStore
+
+Answer: a) useDeferredValue
+Explanation: useDeferredValue is a concurrent feature that allows you to defer a re-render for a non-urgent value (like the filtered results of a search). It tells React that it can do the update in the background, keeping the interface responsive.
+
+Part 5: Python (Modern Practices & Concepts)
+10. You need to read a configuration file and are unsure if it exists. Which modern Python idiom is considered the best practice for handling resource management and file operations, ensuring the file is properly closed even if an exception occurs?
+
+a) Using a try block with a finally clause to close the file.
+b) Using the with statement (context manager).
+c) Using open() and then manually calling .close().
+d) Using the pathlib module to check existence first.
+
+Answer: b) Using the with statement (context manager).
+Explanation: The with statement automatically acquires and releases resources. For files, it guarantees that the file is closed properly when the block is exited, even if an error occurs. It's clean, safe, and Pythonic.
+Example: with open('config.json', 'r') as f: data = json.load(f)
+
+11. You are defining a class Employee. You want to add type hints to the __init__ method to indicate that name should be a string and salary an integer. What is the correct syntax in modern Python?
+
+a) def __init__(name: str, salary: int):
+b) def __init__(self, name: str, salary: int) -> None:
+c) def __init__(self, name: "str", salary: "int"):
+d) def __init__(self, name, salary): # type: (str, int) -> None
+
+Answer: b) def __init__(self, name: str, salary: int) -> None:
+Explanation: This is the standard syntax for type hints in Python. The self parameter is not annotated. The -> None indicates the method does not return a value (or returns None). This syntax is checked by static type checkers like mypy.
+
+12. (Advanced - 2025 Context) You are working with a function that processes large datasets. To improve performance, you want to cache the results so that repeated calls with the same arguments are instantaneous. Which Python decorator from the standard library is perfectly suited for this?
+
+a) @staticmethod
+b) @lru_cache from functools
+c) @cached_property from functools
+d) @cache from functools
+
+Answer: b) @lru_cache from functools
+Explanation: The @lru_cache decorator implements a Least Recently Used cache. It memoizes function calls, storing the results of expensive function calls and returning the cached result when the same inputs occur again. @cache is a simpler unbounded cache, but @lru_cache with a maxsize is often preferred to prevent unlimited memory growth.
+
+Interviewer: "Excellent. Those were great answers. It's clear you have a strong grasp of both the fundamentals and the modern landscape. We'll move on to the practical coding exercise now."
+This set of questions is designed to test not just rote knowledge, but an understanding of why certain methods are preferred in the modern development ecosystem of 2025. Good luck with your interview -->
+
+
+<!-- 1. React is?
+A) Library
+B) Framework
+C) Language
+D) None
+2. JSX stands for?
+A) JavaScript XML
+B) Java Syntax Extension
+C) JSON XML
+D) None
+3. To create component?
+A) function
+B) class
+C) both
+D) none -->
